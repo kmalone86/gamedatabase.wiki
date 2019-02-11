@@ -57,34 +57,34 @@ while sys.argv[cmdIndex].startswith('-'):
 
 command = sys.argv[cmdIndex]
 if command == 'insert':
-    if len(sys.argv) < cmdIndex+3:
+    if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
     searchVar = prevVar
 elif command == 'replace':
-    if len(sys.argv) < cmdIndex+3:
+    if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
     searchVar = prevVar
 elif command == 'delete':
-    if len(sys.argv) < cmdIndex+2:
+    if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     newVar = sys.argv[cmdIndex+2]
     searchVar = newVar
 elif command == 'set':
-    if len(sys.argv) < cmdIndex+2:
+    if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     newVar = sys.argv[cmdIndex+2]
     value = sys.argv[cmdIndex+3]
     searchVar = newVar
 elif command == 'print':
-    if len(sys.argv) < cmdIndex+2:
+    if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     newVar = sys.argv[cmdIndex+2]
@@ -97,6 +97,8 @@ else:
 def findDictWithVar(jsonData, searchVar, path):
     dictList = []
     for var in jsonData:
+        #print(var)
+        #print(type(var))
         if var == searchVar:
             return [{'jsonData':jsonData, 'path':path}]
         if isinstance(var, collections.Mapping):
@@ -108,6 +110,10 @@ def findDictWithVar(jsonData, searchVar, path):
             if ret != []:
                 dictList = dictList+ret
         elif isinstance(jsonData[var], list):
+            if len(jsonData[var]) == 0:
+                continue;
+            if isinstance(jsonData[var][0], collections.Mapping) == False:
+                continue;
             ret = findDictWithVar(jsonData[var], searchVar, path+[var])
             if ret != []:
                 dictList = dictList+ret
@@ -130,14 +136,14 @@ def deleteDictVar(jsonData, delVar):
 
 # Rename a variable in directory
 def renameDictVar(jsonData, oldName, newName):
-    for _ in range(len(json)):
+    for _ in range(len(jsonData)):
         k, v = jsonData.popitem(False)
         jsonData[newName if oldName == k else k] = v
 
 # Write json into file
 def writeJson(outputFile, jsonData):
     with open(outputFile, 'w') as outfile: 
-        json.dump(out, outfile, indent=4, separators=(',', ': '))
+        json.dump(jsonData, outfile, indent=4, separators=(',', ': '))
         outfile.write("\n")
         
 # Print json to screen
@@ -169,6 +175,7 @@ for fileName in fileList:
         dictList = findDictWithVar(inJson, searchVar, [])
         if len(dictList) <= 0:
             print(prevVar+' was not found.')
+        print(len(dictList))
         for dictVar in dictList:
             if command == 'insert':
                 insertDictVar(dictVar['jsonData'], prevVar, newVar)
