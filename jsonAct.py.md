@@ -143,12 +143,12 @@ def renameDictVar(jsonData, oldName, newName):
 # Write json into file
 def writeJson(outputFile, jsonData):
     with open(outputFile, 'w') as outfile: 
-        json.dump(jsonData, outfile, indent=4, separators=(',', ': '))
+        json.dump(jsonData, outfile, indent=4, separators=(',', ': '), ensure_ascii=False)
         outfile.write("\n")
         
 # Print json to screen
 def printJson(jsonData):
-    print(json.dumps(jsonData, indent=4, separators=(',', ': ')))
+    print(json.dumps(jsonData, indent=4, separators=(',', ': '), ensure_ascii=False))
 
 # Get list of all json files
 def getAllJsonFiles(dir):
@@ -174,8 +174,7 @@ for fileName in fileList:
         inJson = json.load(infile, object_pairs_hook=OrderedDict)
         dictList = findDictWithVar(inJson, searchVar, [])
         if len(dictList) <= 0:
-            print(prevVar+' was not found.')
-        print(len(dictList))
+            print(prevVar+' was not found in '+fileName+'.')
         for dictVar in dictList:
             if command == 'insert':
                 insertDictVar(dictVar['jsonData'], prevVar, newVar)
