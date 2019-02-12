@@ -12,7 +12,7 @@ def displayHelp():
   print('')
   print('    HELP')
   print('------------')
-  print('Arguments: <flags> <command>')
+  print('Arguments:  ')
   print('Flags:')
   print('-print       Will print expected json output.')
   print('-onlyPrint   Will print expected json output, but not write to file.')
@@ -22,6 +22,8 @@ def displayHelp():
   print('replace "fileName" "prevVariable" "newVariable"')
   print('delete  "fileName" "deleteVariable"')
   print('set     "fileName" "variable" "value"')
+  print('copy    "fileName" "fromVariable" "toVariable"')
+  print('move    "fileName" "variable" "indexNumber"')
   print('print   "fileName" "variable"')
   print('')
   print('"fileName":all = preform action on all .json')
@@ -83,6 +85,20 @@ elif command == 'set':
     newVar = sys.argv[cmdIndex+2]
     value = sys.argv[cmdIndex+3]
     searchVar = newVar
+elif command == 'copy':
+    if len(sys.argv) < cmdIndex+1+2:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    prevVar = sys.argv[cmdIndex+2]
+    newVar = sys.argv[cmdIndex+3]
+    searchVar = prevVar
+elif command == 'move':
+    if len(sys.argv) < cmdIndex+1+2:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    newVar = sys.argv[cmdIndex+2]
+    value = int(sys.argv[cmdIndex+3])
+    searchVar = newVar
 elif command == 'print':
     if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
@@ -140,6 +156,27 @@ def renameDictVar(jsonData, oldName, newName):
         k, v = jsonData.popitem(False)
         jsonData[newName if oldName == k else k] = v
 
+# Move to index
+def moveDictVar(jsonData, name, moveIndex):
+    # Remove moving data
+    jsonData.move_to_end(name)
+    mvName, mvVal = jsonData.popitem(True)
+    added = False
+    # Copy into new data
+    tmpData = OrderedDict()
+    index = 0
+    for _ in range(len(jsonData)):
+        k, v = jsonData.popitem(False)
+        # When hit needed index, insert it and continue to insert the rest.
+        if moveIndex == index:
+            tmpData[mvName] = mvVal
+            added = True
+        tmpData[k] = v
+        index = index + 1
+    if added == False:
+        tmpData[mvName] = mvVal
+    jsonData.update(tmpData)
+
 # Write json into file
 def writeJson(outputFile, jsonData):
     with open(outputFile, 'w') as outfile: 
@@ -174,8 +211,9 @@ for fileName in fileList:
         inJson = json.load(infile, object_pairs_hook=OrderedDict)
         dictList = findDictWithVar(inJson, searchVar, [])
         if len(dictList) <= 0:
-            print(prevVar+' was not found in '+fileName+'.')
+            print(searchVar+' was not found in '+fileName+'.')
         for dictVar in dictList:
+            #print(dictVar[prevVar])
             if command == 'insert':
                 insertDictVar(dictVar['jsonData'], prevVar, newVar)
             elif command == 'replace':
@@ -183,7 +221,11 @@ for fileName in fileList:
             elif command == 'delete':
                 deleteDictVar(dictVar['jsonData'], newVar)
             elif command == 'set':
-                dictVar[newVar] = ast.literal_eval(value)
+                dictVar['jsonData'][newVar] = ast.literal_eval(value)
+            elif command == 'copy':
+                dictVar['jsonData'][newVar] = dictVar['jsonData'][prevVar]
+            elif command == 'move':
+                moveDictVar(dictVar['jsonData'], newVar, value)
             elif command == 'print':
                 print(dictVar['jsonData'][newVar])
             else:
