@@ -7,6 +7,7 @@ import collections
 from collections import OrderedDict
 import os.path
 import ast
+import itertools
 
 def displayHelp():
   print('')
@@ -15,6 +16,7 @@ def displayHelp():
   print('Arguments:  ')
   print('Flags:')
   print('-print       Will print expected json output.')
+  print('-printPath   Will print path.')
   print('-onlyPrint   Will print expected json output, but not write to file.')
   print('-none        Do nothing, for testing.')
   print('Commands:')
@@ -29,6 +31,11 @@ def displayHelp():
   print('"fileName":all = preform action on all .json')
   print('"value" Value is taken liternally, use \\" for strings.')
   print('')
+  print('Optional:')
+  print('path=[]   Will scope search to only path.')
+  print('          * = wild card, so [\'*\'] for all or [\'item\':1, \'*\']')
+  print('              [\'item\':1, \'*\']   [\'dict\':*, \'*\']')
+  print('              Recommend using -printPath to see value.')
   print('')
   quit()
 if len(sys.argv) < 2:
@@ -42,11 +49,14 @@ searchVar = ''
 
 writeOutput = True
 printOutput = False
+printPath = False
 
 cmdIndex = 1
 while sys.argv[cmdIndex].startswith('-'):
     if sys.argv[cmdIndex] == '-print':
         printOutput = True
+    if sys.argv[cmdIndex] == '-printPath':
+        printPath = True
     elif sys.argv[cmdIndex] == '-onlyPrint':
         writeOutput = False
         printOutput = True
@@ -106,23 +116,30 @@ elif command == 'print':
     newVar = sys.argv[cmdIndex+2]
     searchVar = newVar
     writeOutput = False
+    cmdIndex += 2
 else:
   displayHelp()
+
+path = None
+
+while(cmdIndex < len(sys.argv)):
+    if sys.argv[cmdIndex].startswith('path='):
+        path = ast.literal_eval(sys.argv[cmdIndex][5:])
+    cmdIndex += 1
 
 # Create a list of all variables that match searchVar
 def findDictWithVar(jsonData, searchVar, path):
     dictList = []
+    index = 0
     for var in jsonData:
-        #print(var)
-        #print(type(var))
         if var == searchVar:
-            return [{'jsonData':jsonData, 'path':path}]
-        if isinstance(var, collections.Mapping):
-            ret = findDictWithVar(var, searchVar, path+[var])
+            dictList = dictList+[{'jsonData':jsonData, 'path':path}]
+        elif isinstance(var, collections.Mapping):
+            ret = findDictWithVar(var, searchVar, path+['item:'+str(index)])
             if ret != []:
                 dictList = dictList+ret
         elif isinstance(jsonData[var], collections.Mapping):
-            ret = findDictWithVar(jsonData[var], searchVar, path+[var])
+            ret = findDictWithVar(jsonData[var], searchVar, path+['dict:'+var])
             if ret != []:
                 dictList = dictList+ret
         elif isinstance(jsonData[var], list):
@@ -130,9 +147,10 @@ def findDictWithVar(jsonData, searchVar, path):
                 continue;
             if isinstance(jsonData[var][0], collections.Mapping) == False:
                 continue;
-            ret = findDictWithVar(jsonData[var], searchVar, path+[var])
+            ret = findDictWithVar(jsonData[var], searchVar, path+['list:'+var])
             if ret != []:
                 dictList = dictList+ret
+        index = index + 1
     return dictList
 
 # Insert variable into directory
@@ -206,6 +224,39 @@ else:
         quit()
     fileList = [fileName]
 
+# Convert path to type, value
+def convertPath(pathStr):
+    pathType = ''
+    pathValue = ''
+    if pathStr.startswith('dict:'):
+        pathType = 'dict'
+        pathValue = pathStr[5:]
+    elif pathStr.startswith('item:'):
+        pathType = 'item'
+        pathValue = pathStr[5:]
+    elif pathStr.startswith('list:'):
+        pathType = 'list'
+        pathValue = pathStr[5:]
+    else:
+        pathType = ''
+        pathValue = pathStr
+    return pathType,pathValue
+
+# Check if paths match, * values means all match
+def matchPath(pathA, pathB):
+    if inHop == searchHop:
+        return True
+    pathTypeA,pathValueA = convertPath(pathA)
+    pathTypeB,pathValueB = convertPath(pathB)
+    if pathTypeA == pathTypeB and (pathValueA == '*' or pathValueB == '*'):
+        return True
+    if pathTypeA == '' and pathValueA == '*':
+        return True
+    if pathTypeB == '' and pathValueB == '*':
+        return True
+    return False
+
+# Main
 for fileName in fileList:
     with open(fileName, 'r') as infile: 
         inJson = json.load(infile, object_pairs_hook=OrderedDict)
@@ -213,7 +264,21 @@ for fileName in fileList:
         if len(dictList) <= 0:
             print(searchVar+' was not found in '+fileName+'.')
         for dictVar in dictList:
-            #print(dictVar[prevVar])
+            # If path variable is set, only process when path matches
+            if path is not None and path != dictVar['path'] and path != ['*']:
+                if len(path) > len(dictVar['path']):
+                    continue
+                match = True
+                for inHop,searchHop in zip(path,dictVar['path']):
+                    if matchPath(inHop, searchHop) == False:
+                        match = False
+                if len(path) != len(dictVar['path']):
+                    if len(path) == 0 or inHop != '*':
+                        match = False
+                if match == False:
+                    continue
+            if printPath:
+                print('Path: '+str(dictVar['path']))
             if command == 'insert':
                 insertDictVar(dictVar['jsonData'], prevVar, newVar)
             elif command == 'replace':
