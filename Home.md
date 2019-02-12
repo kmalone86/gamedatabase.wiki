@@ -18,4 +18,8 @@ Uncommitted runs saved:
 ./jsonAct.py move all eff 7
 ./jsonAct.py move all efr 8
 ./jsonAct.py move all dac 9
+
+(Create 5* awakened stat section and copy max 5* as closest to value)
+./jsonAct.py insert all lv60SixStarNoAwaken lv50FiveStarFullyAwakened
+./jsonAct.py copy all lv50FiveStarNoAwaken lv50FiveStarFullyAwakened
 </code></pre>
