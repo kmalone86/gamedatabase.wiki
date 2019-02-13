@@ -1,3 +1,23 @@
+
+<pre><code>
+./jsonAct.py set all chc 1
+./jsonAct.py set all chd 1
+./jsonAct.py set all eff 1
+./jsonAct.py set all efr 1
+./jsonAct.py set all dac 1
+
+def covToFloat(jsonData, var):
+    if isinstance(jsonData[var], float):
+        return
+    jsonData[var] = float(jsonData[var])/100
+
+
+            elif command == 'set':
+                covTodecial(dictVar['jsonData'], newVar)
+                #dictVar['jsonData'][newVar] = ast.literal_eval(value)
+</code></pre>
+
+
 Heavily modified version that converted 5star stats to awakened version
 <pre><code>
 #!/usr/bin/python3
