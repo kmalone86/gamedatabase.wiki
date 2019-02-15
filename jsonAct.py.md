@@ -20,13 +20,23 @@ def displayHelp():
   print('-onlyPrint   Will print expected json output, but not write to file.')
   print('-none        Do nothing, for testing.')
   print('Commands:')
-  print('insert  "fileName" "prevVariable" "insertVariable"')
-  print('replace "fileName" "prevVariable" "newVariable"')
-  print('delete  "fileName" "deleteVariable"')
-  print('set     "fileName" "variable" "value"')
-  print('copy    "fileName" "fromVariable" "toVariable"')
-  print('move    "fileName" "variable" "indexNumber"')
-  print('print   "fileName" "variable"')
+  print('insert    "fileName" "prevVariable" "insertVariable" "value"')
+  print('replace   "fileName" "prevVariable" "newVariable"')
+  print('delete    "fileName" "deleteVariable"')
+  print('set       "fileName" "variable" "value"')
+  print('copy      "fileName" "fromVariable" "toVariable"')
+  print('move      "fileName" "variable" "indexNumber"')
+  print('addToDict "fileName" "variable" "newVariable" "value"')
+  print('print     "fileName" "variable"')
+  print('fromFile  "fileName1" "fullPath" "fileName2" "fullPath"')
+  print('genPath   (list of variable types and values)......')
+  print('          dict "dictName"              -Named dict for path')
+  print('          list "listName"              -Named list for path')
+  print('          item "index"                 -Unnamed item in dict or list')
+  print('          value "valueName"            -Value for path')
+  print('          var  "varType" "path..." varEnd')
+  print('                                       -If variable is defined by')
+  print('                                        by another variable')
   print('')
   print('"fileName":all = preform action on all .json')
   print('"value" Value is taken liternally, use \\" for strings.')
@@ -50,6 +60,7 @@ searchVar = ''
 writeOutput = True
 printOutput = False
 printPath = False
+skipArgs = False
 
 cmdIndex = 1
 while sys.argv[cmdIndex].startswith('-'):
@@ -69,12 +80,14 @@ while sys.argv[cmdIndex].startswith('-'):
 
 command = sys.argv[cmdIndex]
 if command == 'insert':
-    if len(sys.argv) < cmdIndex+1+3:
+    if len(sys.argv) < cmdIndex+1+4:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
+    value = sys.argv[cmdIndex+4]
     searchVar = prevVar
+    cmdIndex += 4
 elif command == 'replace':
     if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
@@ -82,12 +95,14 @@ elif command == 'replace':
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
     searchVar = prevVar
+    cmdIndex += 3
 elif command == 'delete':
     if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     newVar = sys.argv[cmdIndex+2]
     searchVar = newVar
+    cmdIndex += 2
 elif command == 'set':
     if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
@@ -102,6 +117,7 @@ elif command == 'copy':
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
     searchVar = prevVar
+    cmdIndex += 3
 elif command == 'move':
     if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
@@ -109,6 +125,18 @@ elif command == 'move':
     newVar = sys.argv[cmdIndex+2]
     value = int(sys.argv[cmdIndex+3])
     searchVar = newVar
+    cmdIndex += 3
+elif command == 'addToDict':
+    if len(sys.argv) < cmdIndex+1+3:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    prevVar = sys.argv[cmdIndex+2]
+    newVar = sys.argv[cmdIndex+3]
+    value = sys.argv[cmdIndex+4]
+    searchVar = prevVar
+    cmdIndex += 4
+elif command == 'genPath':
+    skipArgs = True
 elif command == 'print':
     if len(sys.argv) < cmdIndex+1+2:
         displayHelp()
@@ -117,15 +145,90 @@ elif command == 'print':
     searchVar = newVar
     writeOutput = False
     cmdIndex += 2
+elif command == 'test':
+    print('Test Run:')
 else:
   displayHelp()
 
 path = None
 
-while(cmdIndex < len(sys.argv)):
-    if sys.argv[cmdIndex].startswith('path='):
-        path = ast.literal_eval(sys.argv[cmdIndex][5:])
-    cmdIndex += 1
+if skipArgs != False:
+    while(cmdIndex < len(sys.argv)):
+      if sys.argv[cmdIndex].startswith('path='):
+          path = ast.literal_eval(sys.argv[cmdIndex][5:])
+      else:
+          break
+      cmdIndex += 1
+
+def generatePath(items, recursiveStep):
+    index = 0
+    path = []
+    while(index < len(items)):
+        if items[index] == 'dict':
+            if len(items) < index+1+1:
+                print('Dict requires a name')
+                quit()
+            index += 1
+            hop = 'dict:'+items[index]
+            path.append(hop)
+        elif items[index] == 'list':
+            if len(items) < index+1+1:
+                print('list requires a name')
+                quit()
+            index += 1
+            hop = 'list:'+items[index]
+            path.append(hop)
+        elif items[index] == 'item':
+            if len(items) < index+1+1:
+                print('item requires a number')
+                quit()
+            index += 1
+            try:
+              int(items[index])
+            except ValueError:
+                print('item requires a number')
+                quit()
+            hop = 'list:'+items[index]
+            path.append(hop)
+        elif items[index] == 'var':
+            if len(items) < index+1+3:
+                print('var requires a type, path, and varEnd')
+                quit()
+            if recursiveStep != 0:
+                print('Currently do not support var within var')
+                quit()
+            index += 1
+            hop = '\'var:{\\\'type\\\':\\\''+items[index]+'\\\', \\\'value\\\':'
+            index += 1
+            ret,retIndex = generatePath(items[index:], recursiveStep+1)
+            ret = str(ret).replace("'","\\'")
+            hop = hop+str(ret)+'}\''
+            path.append(str(hop))
+            #print(path)
+            index += retIndex
+        elif items[index] == 'varEnd':
+            if recursiveStep == 0:
+                print('varEnd requires a var first')
+                quit()
+            index += 1
+            break
+        elif items[index] == 'value':
+            if len(items) < index+1+1:
+                print('value requires a value')
+                quit()
+            index += 1
+            hop = items[index]
+            path.append(hop)
+        else:
+            print('Expected type, got \''+str(items[index])+'\'')
+            quit()
+        index += 1
+    return path, index
+if command == 'genPath':
+    path,index = generatePath(sys.argv[2:], 0)
+    #print(path)
+    print('"'+str(path).replace("\"","")+'"')
+    quit()
 
 # Create a list of all variables that match searchVar
 def findDictWithVar(jsonData, searchVar, path):
@@ -152,6 +255,52 @@ def findDictWithVar(jsonData, searchVar, path):
                 dictList = dictList+ret
         index = index + 1
     return dictList
+  
+# Convert path to type, value
+def convertPath(pathStr):
+    pathType = ''
+    pathValue = ''
+    if pathStr.startswith('dict:'):
+        pathType = 'dict'
+        pathValue = pathStr[5:]
+    elif pathStr.startswith('item:'):
+        pathType = 'item'
+        pathValue = pathStr[5:]
+    elif pathStr.startswith('list:'):
+        pathType = 'list'
+        pathValue = pathStr[5:]
+    else:
+        pathType = ''
+        pathValue = pathStr
+    return pathType,pathValue
+  
+# Returns exact value of variable
+def findVarValue(jsonData, fullPath):
+    for hop in fullPath:
+        pathTypeA,pathValueA = convertPath(hop)
+        if pathValueA not in jsonData:
+            return None
+        jsonData = jsonData[pathValueA]
+    return jsonData
+
+# Reads fullPath and replaces var:.... with real value
+def replacePathVariables(jsonData, fullPath):
+    newPath = []
+    for hop in fullPath:
+        if hop.startswith('var:'):
+            varHop = ast.literal_eval(hop[4:])
+            foundVal = findVarValue(jsonData, varHop['value'])
+            hop = varHop['type']+':'+foundVal
+        newPath.append(hop)
+    return newPath
+
+#print(ast.literal_eval(sys.argv[cmdIndex+1]))
+#with open('luna.json', 'r') as infile:
+#  inJson = json.load(infile, object_pairs_hook=OrderedDict)
+#  fixedFath =replacePathVariables(inJson, ast.literal_eval(sys.argv[cmdIndex+1]))
+#  print(fixedFath)
+  #print(findVarValue(inJson, ast.literal_eval(sys.argv[cmdIndex+1])))
+#quit()
 
 # Insert variable into directory
 def insertDictVar(jsonData, prevVarName, newVarName):
@@ -224,24 +373,6 @@ else:
         quit()
     fileList = [fileName]
 
-# Convert path to type, value
-def convertPath(pathStr):
-    pathType = ''
-    pathValue = ''
-    if pathStr.startswith('dict:'):
-        pathType = 'dict'
-        pathValue = pathStr[5:]
-    elif pathStr.startswith('item:'):
-        pathType = 'item'
-        pathValue = pathStr[5:]
-    elif pathStr.startswith('list:'):
-        pathType = 'list'
-        pathValue = pathStr[5:]
-    else:
-        pathType = ''
-        pathValue = pathStr
-    return pathType,pathValue
-
 # Check if paths match, * values means all match
 def matchPath(pathA, pathB):
     if inHop == searchHop:
@@ -281,6 +412,7 @@ for fileName in fileList:
                 print('Path: '+str(dictVar['path']))
             if command == 'insert':
                 insertDictVar(dictVar['jsonData'], prevVar, newVar)
+                dictVar['jsonData'][newVar] = ast.literal_eval(value)
             elif command == 'replace':
                 renameDictVar(dictVar['jsonData'], prevVar, newVar)
             elif command == 'delete':
@@ -291,6 +423,8 @@ for fileName in fileList:
                 dictVar['jsonData'][newVar] = dictVar['jsonData'][prevVar]
             elif command == 'move':
                 moveDictVar(dictVar['jsonData'], newVar, value)
+            elif command == 'addToDict':
+                dictVar['jsonData'][prevVar][newVar] = ast.literal_eval(value)
             elif command == 'print':
                 print(dictVar['jsonData'][newVar])
             else:
@@ -299,4 +433,5 @@ for fileName in fileList:
                 writeJson(fileName, inJson)
             if printOutput:
                 printJson(inJson)
+
 </code></pre>
