@@ -22,4 +22,13 @@ Uncommitted runs saved:
 (Create 5* awakened stat section and copy max 5* as closest to value)
 ./jsonAct.py insert all lv60SixStarNoAwaken lv50FiveStarFullyAwakened
 ./jsonAct.py copy all lv50FiveStarNoAwaken lv50FiveStarFullyAwakened
+
+./jsonAct.py insert luna.json specialtySkill camping {}
+./jsonAct.py addToDict luna.json camping chatOptions []
+./jsonAct.py addToDict luna.json camping chatReactions {}
+
+./jsonAct.py fromFile camping_values.json "['var:{\\'type\\':\\'dict\\', \\'value\\':[\\'name\\']}', 'chats']" luna.json "['dict:camping', 'list:chatOptions']"
+
+
 </code></pre>
+
