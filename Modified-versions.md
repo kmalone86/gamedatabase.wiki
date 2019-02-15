@@ -1,5 +1,32 @@
 
 <pre><code>
+
+  print('          value "valueName"            -Value for path')
+  print('          var  "varType" "path..." varEnd')
+  print('               (special var keywords)')
+
+        if command == 'fromFile':
+            print(fromFileName)
+            with open(fromFileName, 'r') as fromfile: 
+                fromJson = json.load(fromfile, object_pairs_hook=OrderedDict)
+                prevVar = replacePathVariables(fileName,inJson,ast.literal_eval(prevVar))
+                print(prevVar)
+                newVar = replacePathVariables(fromFileName,fromJson,ast.literal_eval(newVar))
+                print(newVar)
+                for ilist in fromJson:
+                    print(ilist)
+                prevVar = findVarValue(fromJson, prevVar)
+                if prevVar is None:
+                    print(fileName+' failed to find values in '+fromFileName)
+                    continue
+                print(preVar)
+                newVar = findVarValue(inJson, newVar)
+                print(newVar)
+                #newVar = prevVar
+                print(prevVar)
+            continue
+
+
 ./jsonAct.py set all chc 1
 ./jsonAct.py set all chd 1
 ./jsonAct.py set all eff 1
