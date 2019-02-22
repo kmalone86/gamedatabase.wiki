@@ -27,6 +27,7 @@ def displayHelp():
   print('copy      "fileName" "fromVariable" "toVariable"')
   print('move      "fileName" "variable" "indexNumber"')
   print('addToDict "fileName" "variable" "newVariable" "value"')
+  print('addToList "fileName" "variable" "value"')
   print('print     "fileName" "variable"')
   print('fromFile  "fileName1" "fullPath" "fileName2" "fullPath"')
   print('genPath   (list of variable types and values)......')
@@ -35,6 +36,8 @@ def displayHelp():
   print('          item "index"                 -Unnamed item in dict or list')
   print('          value "valueName"            -Value for path')
   print('          var  "varType" "path..." varEnd')
+  print('               (special var keywords)')
+  print('               fileNameNoEx - replaced by filename without extension')
   print('                                       -If variable is defined by')
   print('                                        by another variable')
   print('')
@@ -46,12 +49,14 @@ def displayHelp():
   print('          * = wild card, so [\'*\'] for all or [\'item\':1, \'*\']')
   print('              [\'item\':1, \'*\']   [\'dict\':*, \'*\']')
   print('              Recommend using -printPath to see value.')
+  print('filename <name>    Overwrite filename at end of line.')
   print('')
   quit()
 if len(sys.argv) < 2:
   displayHelp()
 
 fileName = ''
+fromFileName = ''
 prevVar = ''
 newVar = ''
 value = ''
@@ -111,28 +116,36 @@ elif command == 'set':
     value = sys.argv[cmdIndex+3]
     searchVar = newVar
 elif command == 'copy':
-    if len(sys.argv) < cmdIndex+1+2:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    newVar = sys.argv[cmdIndex+3]
-    searchVar = prevVar
-    cmdIndex += 3
-elif command == 'move':
-    if len(sys.argv) < cmdIndex+1+2:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    newVar = sys.argv[cmdIndex+2]
-    value = int(sys.argv[cmdIndex+3])
-    searchVar = newVar
-    cmdIndex += 3
-elif command == 'addToDict':
     if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     prevVar = sys.argv[cmdIndex+2]
     newVar = sys.argv[cmdIndex+3]
+    searchVar = prevVar
+    cmdIndex += 4
+elif command == 'move':
+    if len(sys.argv) < cmdIndex+1+3:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    newVar = sys.argv[cmdIndex+2]
+    value = int(sys.argv[cmdIndex+3])
+    searchVar = newVar
+    cmdIndex += 4
+elif command == 'addToDict':
+    if len(sys.argv) < cmdIndex+1+4:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    prevVar = sys.argv[cmdIndex+2]
+    newVar = sys.argv[cmdIndex+3]
     value = sys.argv[cmdIndex+4]
+    searchVar = prevVar
+    cmdIndex += 5
+elif command == 'addToList':
+    if len(sys.argv) < cmdIndex+1+3:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    prevVar = sys.argv[cmdIndex+2]
+    value = sys.argv[cmdIndex+3]
     searchVar = prevVar
     cmdIndex += 4
 elif command == 'genPath':
@@ -145,6 +158,14 @@ elif command == 'print':
     searchVar = newVar
     writeOutput = False
     cmdIndex += 2
+elif command == 'fromFile':
+    if len(sys.argv) < cmdIndex+1+4:
+        displayHelp()
+    fromFileName = sys.argv[cmdIndex+1]
+    prevVar = sys.argv[cmdIndex+2]
+    fileName = sys.argv[cmdIndex+3]
+    newVar = sys.argv[cmdIndex+4]
+    cmdIndex += 4
 elif command == 'test':
     print('Test Run:')
 else:
@@ -152,10 +173,15 @@ else:
 
 path = None
 
-if skipArgs != False:
+if skipArgs == False:
     while(cmdIndex < len(sys.argv)):
+      print(sys.argv[cmdIndex])
       if sys.argv[cmdIndex].startswith('path='):
           path = ast.literal_eval(sys.argv[cmdIndex][5:])
+      elif sys.argv[cmdIndex] == 'filename':
+          fileName = sys.argv[cmdIndex+1]
+          print(sys.argv[cmdIndex+1])
+          cmdIndex += 1
       else:
           break
       cmdIndex += 1
@@ -273,9 +299,21 @@ def convertPath(pathStr):
         pathType = ''
         pathValue = pathStr
     return pathType,pathValue
-  
+
+# Returns exact path of variable
+def findVar(jsonData, fullPath):
+    ret = None
+    for hop in fullPath:
+        pathTypeA,pathValueA = convertPath(hop)
+        if pathValueA not in jsonData:
+            return None
+        ret = [jsonData, pathValueA]
+        jsonData = jsonData[pathValueA]
+    return ret
+
 # Returns exact value of variable
 def findVarValue(jsonData, fullPath):
+    ret = None
     for hop in fullPath:
         pathTypeA,pathValueA = convertPath(hop)
         if pathValueA not in jsonData:
@@ -284,12 +322,15 @@ def findVarValue(jsonData, fullPath):
     return jsonData
 
 # Reads fullPath and replaces var:.... with real value
-def replacePathVariables(jsonData, fullPath):
+def replacePathVariables(jsonFileName, jsonData, fullPath):
     newPath = []
     for hop in fullPath:
         if hop.startswith('var:'):
             varHop = ast.literal_eval(hop[4:])
-            foundVal = findVarValue(jsonData, varHop['value'])
+            if varHop['value'] == 'fileNameNoEx':
+                foundVal = os.path.splitext(jsonFileName)[0]
+            else:
+                foundVal = findVarValue(jsonData, varHop['value'])
             hop = varHop['type']+':'+foundVal
         newPath.append(hop)
     return newPath
@@ -387,10 +428,32 @@ def matchPath(pathA, pathB):
         return True
     return False
 
+# Create decoder, so we can decode strings to OrderedDict.
+decoder = json.JSONDecoder(object_pairs_hook=collections.OrderedDict)
+
 # Main
 for fileName in fileList:
-    with open(fileName, 'r') as infile: 
+    with open(fileName, 'r') as infile:
+        print(fileName)
         inJson = json.load(infile, object_pairs_hook=OrderedDict)
+
+        if command == 'fromFile':
+            with open(fromFileName, 'r') as fromfile: 
+                fromJson = json.load(fromfile, object_pairs_hook=OrderedDict)
+                tmpPrevVar = replacePathVariables(fileName,inJson,ast.literal_eval(prevVar))
+                tmpNewVar = replacePathVariables(fromFileName,fromJson,ast.literal_eval(newVar))
+                tmpPrevVar = findVarValue(fromJson, tmpPrevVar)
+                if tmpPrevVar is None:
+                    print(fileName+' failed to find values in '+fromFileName)
+                    continue
+                jsonPtr,tmpNewVar = findVar(inJson, tmpNewVar)
+                jsonPtr[tmpNewVar] = tmpPrevVar
+                if writeOutput:
+                    writeJson(fileName, inJson)
+                if printOutput:
+                    printJson(inJson)
+            continue
+
         dictList = findDictWithVar(inJson, searchVar, [])
         if len(dictList) <= 0:
             print(searchVar+' was not found in '+fileName+'.')
@@ -425,13 +488,18 @@ for fileName in fileList:
                 moveDictVar(dictVar['jsonData'], newVar, value)
             elif command == 'addToDict':
                 dictVar['jsonData'][prevVar][newVar] = ast.literal_eval(value)
+            elif command == 'addToList':
+                if isinstance(ast.literal_eval(value), collections.Mapping):
+                    dictVar['jsonData'][prevVar].append(decoder.decode(value))
+                else:
+                    dictVar['jsonData'][prevVar].append(ast.literal_eval(value))
             elif command == 'print':
                 print(dictVar['jsonData'][newVar])
             else:
                 continue
-            if writeOutput:
-                writeJson(fileName, inJson)
-            if printOutput:
-                printJson(inJson)
+        if writeOutput:
+            writeJson(fileName, inJson)
+        if printOutput:
+            printJson(inJson
 
 </code></pre>
