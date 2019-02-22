@@ -30,5 +30,18 @@ Uncommitted runs saved:
 ./jsonAct.py fromFile camping_values.json "['var:{\\'type\\':\\'dict\\', \\'value\\':[\\'name\\']}', 'chats']" luna.json "['dict:camping', 'list:chatOptions']"
 
 
+
+./jsonAct.py insert all debuffs damageModifiers []
+./jsonAct.py addToList all damageModifiers "{\"name\":\"pow\",\"value\":0}"
+./jsonAct.py addToList all damageModifiers "{\"name\":\"statModifier\",\"stat\":\"atk\",\"type\":\"additive\",\"target\":\"\",\"value\":0}"
+./jsonAct.py addToList a damageModifiers "{\"name\":\"statModifier\",\"stat\":\"hp\",\"type\":\"additive\",\"target\":\"\",\"value\":0}" filename luna.json
+
+./jsonAct.py set all target self
+
+./jsonAct.py addToList a damageModifiers "{\"name\":\"statModifier\",\"stat\":\"hp\",\"type\":\"additive\",\"target\":\"\",\"value\":0}" filename 
+./jsonAct.py addToList a damageModifiers "{\"name\":\"statModifier\",\"stat\":\"def\",\"type\":\"additive\",\"target\":\"\",\"value\":0}" filename 
+./jsonAct.py addToList a damageModifiers "{\"name\":\"statModifier\",\"stat\":\"spd\",\"type\":\"additive\",\"target\":\"\",\"value\":0}" filename 
+./jsonAct.py addToList a damageModifiers "{\"name\":\"hpMissing\",\"stat\":\"spd\",\"type\":\"multiplicative\",\"target\":\"\",\"value\":0}" filename 
+
 </code></pre>
 
