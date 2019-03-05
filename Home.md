@@ -7,6 +7,15 @@ jsonAct.py is a python program to modify the json in project faster when Databui
 Uncommitted runs saved:
 
 <pre><code>
+
+
+(add def,hp,spd modifiers to skill on hero)
+./jsonAct.py addToList zzz damageModifiers "{\"name\":\"statModifier\",\"description\":\"\",\"section\":\"additive\",\"stat\":\"def\",\"type\":\"multiplier\",\"target\":\"self\",\"value\":0.0,\"soulburn\":0.0}" "path=['list:skills', 'item:1']" filename kitty-clarissa.json
+
+./jsonAct.py addToList zzz damageModifiers "{\"name\":\"statModifier\",\"description\":\"\",\"section\":\"additive\",\"stat\":\"hp\",\"type\":\"multiplier\",\"target\":\"self\",\"value\":0.0,\"soulburn\":0.0}" "path=['list:skills', 'item:1']" filename kitty-clarissa.json
+
+./jsonAct.py addToList zzz damageModifiers "{\"name\":\"statModifier\",\"description\":\"\",\"section\":\"multiplicative\",\"stat\":\"spd\",\"type\":\"multiplier\",\"target\":\"self\",\"value\":0.0,\"soulburn\":0.0}" "path=['list:skills', 'item:1']" filename kitty-clarissa.json
+
 (Fix stats order)
 ./jsonAct.py move all cp 0
 ./jsonAct.py move all atk 1
