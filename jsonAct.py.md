@@ -49,7 +49,8 @@ def displayHelp():
   print('          * = wild card, so [\'*\'] for all or [\'item\':1, \'*\']')
   print('              [\'item\':1, \'*\']   [\'dict\':*, \'*\']')
   print('              Recommend using -printPath to see value.')
-  print('filename <name>    Overwrite filename at end of line.')
+  print('filename     Overwrite filename at end of line.')
+  print('findVal      When searching for var, ensure this is value.')
   print('')
   quit()
 if len(sys.argv) < 2:
@@ -61,6 +62,7 @@ prevVar = ''
 newVar = ''
 value = ''
 searchVar = ''
+findVal = ''
 
 writeOutput = True
 printOutput = False
@@ -92,7 +94,7 @@ if command == 'insert':
     newVar = sys.argv[cmdIndex+3]
     value = sys.argv[cmdIndex+4]
     searchVar = prevVar
-    cmdIndex += 4
+    cmdIndex += 5
 elif command == 'replace':
     if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
@@ -109,12 +111,13 @@ elif command == 'delete':
     searchVar = newVar
     cmdIndex += 2
 elif command == 'set':
-    if len(sys.argv) < cmdIndex+1+2:
+    if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
     fileName = sys.argv[cmdIndex+1]
     newVar = sys.argv[cmdIndex+2]
     value = sys.argv[cmdIndex+3]
     searchVar = newVar
+    cmdIndex += 4
 elif command == 'copy':
     if len(sys.argv) < cmdIndex+1+3:
         displayHelp()
@@ -175,12 +178,16 @@ path = None
 
 if skipArgs == False:
     while(cmdIndex < len(sys.argv)):
-      print(sys.argv[cmdIndex])
       if sys.argv[cmdIndex].startswith('path='):
           path = ast.literal_eval(sys.argv[cmdIndex][5:])
+          print('path set to '+str(path))
       elif sys.argv[cmdIndex] == 'filename':
           fileName = sys.argv[cmdIndex+1]
-          print(sys.argv[cmdIndex+1])
+          print('fileName changed to '+fileName)
+          cmdIndex += 1
+      elif sys.argv[cmdIndex] == 'findVal':
+          findVal = sys.argv[cmdIndex+1]
+          print('find Value must equal '+findVal)
           cmdIndex += 1
       else:
           break
@@ -458,6 +465,10 @@ for fileName in fileList:
         if len(dictList) <= 0:
             print(searchVar+' was not found in '+fileName+'.')
         for dictVar in dictList:
+            print('looking at path '+str(dictVar['path']))
+            if findVal and dictVar['jsonData'][searchVar] != ast.literal_eval(findVal):
+                print('skipping path '+str(dictVar['path']))
+                continue
             # If path variable is set, only process when path matches
             if path is not None and path != dictVar['path'] and path != ['*']:
                 if len(path) > len(dictVar['path']):
@@ -471,6 +482,7 @@ for fileName in fileList:
                         match = False
                 if match == False:
                     continue
+            print('good path')
             if printPath:
                 print('Path: '+str(dictVar['path']))
             if command == 'insert':
@@ -500,6 +512,6 @@ for fileName in fileList:
         if writeOutput:
             writeJson(fileName, inJson)
         if printOutput:
-            printJson(inJson
+            printJson(inJson)
 
 </code></pre>
