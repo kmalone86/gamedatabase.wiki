@@ -20,6 +20,7 @@ molagora = OrderedDict()
 molagora['3'] = {}
 molagora['4'] = {}
 molagora['5'] = {}
+'''
 #       star  lvls
 molagora['3']['1'] = [
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
@@ -150,6 +151,135 @@ molagora['5']['7'] = [
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0},
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0},
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
+]
+'''
+
+#       star  lvls
+molagora['3']['1'] = [
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold': 0}
+]
+molagora['3']['2'] = [
+  {'rare': 2, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 18000},
+  {'rare': 3, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 35000}
+]
+molagora['3']['3'] = [
+  {'rare': 2, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 14000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000}
+]
+molagora['3']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 2, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 22000},
+  {'rare': 3, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 35000},
+  {'rare': 4, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 40000}
+]
+molagora['3']['5'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 4, 'epic': 0, 'mola': 6, 'mGo': 0, 'gold': 44000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000}
+]
+molagora['3']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 1, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 17000},
+  {'rare': 2, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 30000},
+  {'rare': 4, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 40000},
+  {'rare': 6, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 50000}
+]
+molagora['3']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 0, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 12000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 4, 'epic': 0, 'mola': 4, 'mGo': 0, 'gold': 36000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000},
+  {'rare': 6, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 50000}
+]
+molagora['4']['1'] = [
+  {'rare': 8, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 60000}
+]
+molagora['4']['2'] = [
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 0, 'epic': 1, 'mola': 0, 'mGo': 1, 'gold': 50000}
+]
+molagora['4']['3'] = [
+  {'rare': 1, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 9000},
+  {'rare': 3, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 35000},
+  {'rare': 0, 'epic': 1, 'mola': 0, 'mGo': 1, 'gold': 50000}
+]
+molagora['4']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 4, 'mGo': 0, 'gold': 21000},
+  {'rare': 1, 'epic': 0, 'mola': 7, 'mGo': 0, 'gold': 33000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['4']['5'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 1, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 17000},
+  {'rare': 3, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 35000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+]
+molagora['4']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 1, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 17000},
+  {'rare': 2, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 30000},
+  {'rare': 4, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 40000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+]
+molagora['4']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 0, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 12000},
+  {'rare': 1, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 17000},
+  {'rare': 2, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 30000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+]
+molagora['5']['1'] = [
+  {'rare': 0, 'epic': 8, 'mola': 0, 'mGo': 2, 'gold': 80000}
+]
+molagora['5']['2'] = [
+  {'rare': 5, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 37000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+]
+molagora['5']['3'] = [
+  {'rare': 3, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 19000},
+  {'rare': 5, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 45000},
+  {'rare': 0, 'epic': 3, 'mola': 0, 'mGo': 2, 'gold': 130000}
+]
+molagora['5']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 3, 'epic': 0, 'mola': 4, 'mGo': 0, 'gold': 31000},
+  {'rare': 5, 'epic': 0, 'mola': 7, 'mGo': 0, 'gold': 53000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+]
+molagora['5']['5'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 5, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 37000},
+  {'rare': 7, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 55000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 3, 'gold': 120000}
+]
+molagora['5']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 2, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 22000},
+  {'rare': 4, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 40000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 3, 'gold': 120000}
+]
+molagora['5']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 0, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 12000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 4, 'epic': 0, 'mola': 5, 'mGo': 0, 'gold': 40000},
+  {'rare': 7, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 55000},
+  {'rare': 0, 'epic': 3, 'mola': 0, 'mGo': 3, 'gold': 150000}
 ]
 
 catalyst = OrderedDict()
@@ -597,6 +727,12 @@ def matchPath(pathA, pathB):
 # Create decoder, so we can decode strings to OrderedDict.
 decoder = json.JSONDecoder(object_pairs_hook=collections.OrderedDict)
 
+
+
+findChanges = False
+printMolagora = False
+updateMolagora = True
+
 # Main
 for fileName in fileList:
     with open(fileName, 'r') as infile:
@@ -640,28 +776,75 @@ for fileName in fileList:
           for enhLevel in skillEnh['jsonData']['enhancement']:
             lvl = lvl + 1
             resourceList = enhLevel['resources']
-            for item in resourceList:
-              itemName = item['item']
-              itemQty = item['qty']
-              if itemName == 'molagora':
-                itemName = 'mola'
-              elif itemName == 'molagorago':
-                itemName = 'mGo'
-              elif itemName == 'gold':
-                itemName = 'gold'
-              elif itemName == catalyst[zodiac]['rare']:
-                itemName = 'rare'
-              elif itemName == catalyst[zodiac]['epic']:
-                itemName = 'epic'
-              else:
-                continue
-              if molaValues[numItems][lvl][itemName] != itemQty:
-                print('Changing ('+numItems+','+str(lvl)+','+itemName+') '+str(molaValues[numItems][lvl][itemName])+' '+str(itemQty))
-                molaValues[numItems][lvl][itemName] = itemQty
-print(molagora)
+            # Construct expected.
+            expectedList = []
+            tmpList = []
+            for item in molaValues[numItems][lvl]:
+              if molaValues[numItems][lvl][item] != 0:
+                itemName = item
+                if itemName == 'mola':
+                  itemName = 'molagora'
+                elif itemName == 'mGo':
+                  itemName = 'molagorago'
+                elif itemName == 'rare':
+                  itemName = catalyst[zodiac]['rare']
+                elif itemName == 'epic':
+                  itemName = catalyst[zodiac]['epic']
+                #lvlList = OrderedDict([('item', itemName)])
+                #lvlList.append(('item', itemName))
+                tmpList.append(('item', itemName))
+                tmpList.append(('qty', molaValues[numItems][lvl][item]))
+                expectedList.append(OrderedDict(tmpList))
+            if updateMolagora:
+              enhLevel['resources'] = expectedList
+
+            # Read current values
+            if findChanges:
+              for item in resourceList:
+                itemName = item['item']
+                itemQty = item['qty']
+                if itemName == 'molagora':
+                  itemName = 'mola'
+                elif itemName == 'molagorago':
+                  itemName = 'mGo'
+                elif itemName == 'gold':
+                  itemName = 'gold'
+                elif itemName == catalyst[zodiac]['rare']:
+                  itemName = 'rare'
+                elif itemName == catalyst[zodiac]['epic']:
+                  itemName = 'epic'
+                else:
+                  continue
+                if molaValues[numItems][lvl][itemName] != itemQty:
+                  print('Changing ('+numItems+','+str(lvl)+','+itemName+') '+str(molaValues[numItems][lvl][itemName])+' '+str(itemQty))
+                  molaValues[numItems][lvl][itemName] = itemQty
+        if updateMolagora:
+          writeJson(fileName, inJson)
+
+if printMolagora:
+  for molaStar in molagora:
+    for molaMax in molagora[molaStar]:
+      print('molagora[\''+molaStar+'\'][\''+molaMax+'\'] = [')
+      for molaLvl in molagora[molaStar][molaMax]:
+        if(molaLvl == molagora[molaStar][molaMax][-1]):
+          print('  '+str(molaLvl))
+        else:
+          print('  '+str(molaLvl)+',')
+      print(']')
+          #print('  '+molagora[molaStar][molaMax][molaLvl])
+    
 '''
 
-        if command == 'fromFile':
+   molagora = OrderedDict()
+molagora['3'] = {}
+molagora['4'] = {}
+molagora['5'] = {}
+#       star  lvls
+molagora['3']['1'] = [
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
+]
+molagora['3']['2'] = [
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0     if command == 'fromFile':
             with open(fromFileName, 'r') as fromfile: 
                 fromJson = json.load(fromfile, object_pairs_hook=OrderedDict)
                 tmpPrevVar = replacePathVariables(fileName,inJson,ast.literal_eval(prevVar))
