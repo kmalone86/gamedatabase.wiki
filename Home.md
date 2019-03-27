@@ -8,6 +8,15 @@ Uncommitted runs saved:
 
 <pre><code>
 
+(Fix awakening)
+./jsonAct.py set all eff 0.12 findVal 0.06 "path=['list:awakening','*']"
+./jsonAct.py set all eff 0.06 findVal 0.03 "path=['list:awakening','*']"
+./jsonAct.py set all efr 0.12 findVal 0.06 "path=['list:awakening','*']"
+./jsonAct.py set all efr 0.06 findVal 0.03 "path=['list:awakening','*']"
+./jsonAct.py set all chc 0.08 findVal 0.06 "path=['list:awakening','*']"
+./jsonAct.py set all chc 0.04 findVal 0.03 "path=['list:awakening','*']"
+./jsonAct.py set all chd 0.10 findVal 0.06 "path=['list:awakening','*']"
+./jsonAct.py set all chd 0.05 findVal 0.03 "path=['list:awakening','*']"
 
 (add def,hp,spd modifiers to skill on hero)
 ./jsonAct.py addToList zzz damageModifiers "{\"name\":\"statModifier\",\"description\":\"\",\"section\":\"additive\",\"stat\":\"def\",\"type\":\"multiplier\",\"target\":\"self\",\"value\":0.0,\"soulburn\":0.0}" "path=['list:skills', 'item:1']" filename kitty-clarissa.json
