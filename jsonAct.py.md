@@ -312,7 +312,9 @@ def findVar(jsonData, fullPath):
     ret = None
     for hop in fullPath:
         pathTypeA,pathValueA = convertPath(hop)
-        if pathValueA not in jsonData:
+        if isinstance(jsonData, list) and len(jsonData) is 0:
+            return None
+        if not isinstance(jsonData, list) and pathValueA not in jsonData:
             return None
         ret = [jsonData, pathValueA]
         jsonData = jsonData[pathValueA]
@@ -323,7 +325,9 @@ def findVarValue(jsonData, fullPath):
     ret = None
     for hop in fullPath:
         pathTypeA,pathValueA = convertPath(hop)
-        if pathValueA not in jsonData:
+        if isinstance(jsonData, list) and len(jsonData) is 0:
+            return None
+        if not isinstance(jsonData, list) and pathValueA not in jsonData:
             return None
         jsonData = jsonData[pathValueA]
     return jsonData
