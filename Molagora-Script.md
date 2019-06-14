@@ -44,6 +44,7 @@ molagora['5'] = {}
 #molagora['5']['6'] = Destina(S1)
 #molagora['5']['7'] = Cermia(S1/S3), Tamarinne(S1/S2)
 
+# Template
 #       star  lvls
 molagora['3']['1'] = [
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
@@ -448,191 +449,6 @@ catalyst['capricorn'] = {'rare':'slime-jelly', 'epic':'dragons-wrath'}
 catalyst['aquarius'] = {'rare':'leather-sheath', 'epic':'fighter-medal'}
 catalyst['pisces'] = {'rare':'strange-jelly', 'epic':'ancient-creature-nucleus'}
 
-'''
-def displayHelp():
-  print('')
-  print('    HELP')
-  print('------------')
-  print('Arguments:  ')
-  print('Flags:')
-  print('-print       Will print expected json output.')
-  print('-printPath   Will print path.')
-  print('-onlyPrint   Will print expected json output, but not write to file.')
-  print('-none        Do nothing, for testing.')
-  print('Commands:')
-  print('insert    "fileName" "prevVariable" "insertVariable" "value"')
-  print('replace   "fileName" "prevVariable" "newVariable"')
-  print('delete    "fileName" "deleteVariable"')
-  print('set       "fileName" "variable" "value"')
-  print('copy      "fileName" "fromVariable" "toVariable"')
-  print('move      "fileName" "variable" "indexNumber"')
-  print('addToDict "fileName" "variable" "newVariable" "value"')
-  print('addToList "fileName" "variable" "value"')
-  print('print     "fileName" "variable"')
-  print('fromFile  "fileName1" "fullPath" "fileName2" "fullPath"')
-  print('genPath   (list of variable types and values)......')
-  print('          dict "dictName"              -Named dict for path')
-  print('          list "listName"              -Named list for path')
-  print('          item "index"                 -Unnamed item in dict or list')
-  print('          value "valueName"            -Value for path')
-  print('          var  "varType" "path..." varEnd')
-  print('               (special var keywords)')
-  print('               fileNameNoEx - replaced by filename without extension')
-  print('                                       -If variable is defined by')
-  print('                                        by another variable')
-  print('')
-  print('"fileName":all = preform action on all .json')
-  print('"value" Value is taken liternally, use \\" for strings.')
-  print('')
-  print('Optional:')
-  print('path=[]   Will scope search to only path.')
-  print('          * = wild card, so [\'*\'] for all or [\'item\':1, \'*\']')
-  print('              [\'item\':1, \'*\']   [\'dict\':*, \'*\']')
-  print('              Recommend using -printPath to see value.')
-  print('filename     Overwrite filename at end of line.')
-  print('findVal      When searching for var, ensure this is value.')
-  print('')
-  quit()
-if len(sys.argv) < 2:
-  displayHelp()
-
-fileName = ''
-fromFileName = ''
-prevVar = ''
-newVar = ''
-value = ''
-searchVar = ''
-findVal = ''
-
-writeOutput = True
-printOutput = False
-printPath = False
-skipArgs = False
-
-cmdIndex = 1
-while sys.argv[cmdIndex].startswith('-'):
-    if sys.argv[cmdIndex] == '-print':
-        printOutput = True
-    if sys.argv[cmdIndex] == '-printPath':
-        printPath = True
-    elif sys.argv[cmdIndex] == '-onlyPrint':
-        writeOutput = False
-        printOutput = True
-    elif sys.argv[cmdIndex] == '-none':
-        writeOutput = False
-        printOutput = False
-    cmdIndex = cmdIndex + 1
-    if len(sys.argv) < cmdIndex:
-        displayHelp()
-
-command = sys.argv[cmdIndex]
-if command == 'insert':
-    if len(sys.argv) < cmdIndex+1+4:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    newVar = sys.argv[cmdIndex+3]
-    value = sys.argv[cmdIndex+4]
-    searchVar = prevVar
-    cmdIndex += 5
-elif command == 'replace':
-    if len(sys.argv) < cmdIndex+1+3:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    newVar = sys.argv[cmdIndex+3]
-    searchVar = prevVar
-    cmdIndex += 3
-elif command == 'delete':
-    if len(sys.argv) < cmdIndex+1+2:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    newVar = sys.argv[cmdIndex+2]
-    searchVar = newVar
-    cmdIndex += 2
-elif command == 'set':
-    if len(sys.argv) < cmdIndex+1+3:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    newVar = sys.argv[cmdIndex+2]
-    value = sys.argv[cmdIndex+3]
-    searchVar = newVar
-    cmdIndex += 4
-elif command == 'copy':
-    if len(sys.argv) < cmdIndex+1+3:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    newVar = sys.argv[cmdIndex+3]
-    searchVar = prevVar
-    cmdIndex += 4
-elif command == 'move':
-    if len(sys.argv) < cmdIndex+1+3:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    newVar = sys.argv[cmdIndex+2]
-    value = int(sys.argv[cmdIndex+3])
-    searchVar = newVar
-    cmdIndex += 4
-elif command == 'addToDict':
-    if len(sys.argv) < cmdIndex+1+4:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    newVar = sys.argv[cmdIndex+3]
-    value = sys.argv[cmdIndex+4]
-    searchVar = prevVar
-    cmdIndex += 5
-elif command == 'addToList':
-    if len(sys.argv) < cmdIndex+1+3:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    value = sys.argv[cmdIndex+3]
-    searchVar = prevVar
-    cmdIndex += 4
-elif command == 'genPath':
-    skipArgs = True
-elif command == 'print':
-    if len(sys.argv) < cmdIndex+1+2:
-        displayHelp()
-    fileName = sys.argv[cmdIndex+1]
-    newVar = sys.argv[cmdIndex+2]
-    searchVar = newVar
-    writeOutput = False
-    cmdIndex += 2
-elif command == 'fromFile':
-    if len(sys.argv) < cmdIndex+1+4:
-        displayHelp()
-    fromFileName = sys.argv[cmdIndex+1]
-    prevVar = sys.argv[cmdIndex+2]
-    fileName = sys.argv[cmdIndex+3]
-    newVar = sys.argv[cmdIndex+4]
-    cmdIndex += 4
-elif command == 'test':
-    print('Test Run:')
-else:
-  displayHelp()
-
-path = None
-
-if skipArgs == False:
-    while(cmdIndex < len(sys.argv)):
-      if sys.argv[cmdIndex].startswith('path='):
-          path = ast.literal_eval(sys.argv[cmdIndex][5:])
-          print('path set to '+str(path))
-      elif sys.argv[cmdIndex] == 'filename':
-          fileName = sys.argv[cmdIndex+1]
-          print('fileName changed to '+fileName)
-          cmdIndex += 1
-      elif sys.argv[cmdIndex] == 'findVal':
-          findVal = sys.argv[cmdIndex+1]
-          print('find Value must equal '+findVal)
-          cmdIndex += 1
-      else:
-          break
-      cmdIndex += 1
-'''
 def generatePath(items, recursiveStep):
     index = 0
     path = []
@@ -884,6 +700,9 @@ decoder = json.JSONDecoder(object_pairs_hook=collections.OrderedDict)
 findChanges = False
 printMolagora = False
 updateMolagora = True
+definedOrder = True
+# I think keepOrder is currently broken, not needed.
+keepOrder = False
 
 # Main
 for fileName in fileList:
@@ -931,22 +750,44 @@ for fileName in fileList:
             # Construct expected.
             expectedList = []
             tmpList = []
-            for item in molaValues[numItems][lvl]:
-              if molaValues[numItems][lvl][item] != 0:
-                itemName = item
-                if itemName == 'mola':
-                  itemName = 'molagora'
-                elif itemName == 'mGo':
-                  itemName = 'molagorago'
-                elif itemName == 'rare':
-                  itemName = catalyst[zodiac]['rare']
-                elif itemName == 'epic':
-                  itemName = catalyst[zodiac]['epic']
-                #lvlList = OrderedDict([('item', itemName)])
-                #lvlList.append(('item', itemName))
-                tmpList.append(('item', itemName))
-                tmpList.append(('qty', molaValues[numItems][lvl][item]))
-                expectedList.append(OrderedDict(tmpList))
+            if definedOrder:
+              if molaValues[numItems][lvl]['gold'] != 0:
+                  tmpList.append(('item', 'gold'))
+                  tmpList.append(('qty', molaValues[numItems][lvl]['gold']))
+                  expectedList.append(OrderedDict(tmpList))
+              if molaValues[numItems][lvl]['mola'] != 0:
+                  tmpList.append(('item', 'molagora'))
+                  tmpList.append(('qty', molaValues[numItems][lvl]['mola']))
+                  expectedList.append(OrderedDict(tmpList))
+              if molaValues[numItems][lvl]['mGo'] != 0:
+                  tmpList.append(('item', 'molagorago'))
+                  tmpList.append(('qty', molaValues[numItems][lvl]['mGo']))
+                  expectedList.append(OrderedDict(tmpList))
+              if molaValues[numItems][lvl]['rare'] != 0:
+                  tmpList.append(('item', catalyst[zodiac]['rare']))
+                  tmpList.append(('qty', molaValues[numItems][lvl]['rare']))
+                  expectedList.append(OrderedDict(tmpList))
+              if molaValues[numItems][lvl]['epic'] != 0:
+                  tmpList.append(('item', catalyst[zodiac]['epic']))
+                  tmpList.append(('qty', molaValues[numItems][lvl]['epic']))
+                  expectedList.append(OrderedDict(tmpList))
+            if keepOrder:
+              for item in molaValues[numItems][lvl]:
+                if molaValues[numItems][lvl][item] != 0:
+                  itemName = item
+                  if itemName == 'mola':
+                    itemName = 'molagora'
+                  elif itemName == 'mGo':
+                    itemName = 'molagorago'
+                  elif itemName == 'rare':
+                    itemName = catalyst[zodiac]['rare']
+                  elif itemName == 'epic':
+                    itemName = catalyst[zodiac]['epic']
+                  #lvlList = OrderedDict([('item', itemName)])
+                  #lvlList.append(('item', itemName))
+                  tmpList.append(('item', itemName))
+                  tmpList.append(('qty', molaValues[numItems][lvl][item]))
+                  expectedList.append(OrderedDict(tmpList))
             if updateMolagora:
               enhLevel['resources'] = expectedList
 
@@ -985,85 +826,4 @@ if printMolagora:
       print(']')
           #print('  '+molagora[molaStar][molaMax][molaLvl])
     
-'''
-
-   molagora = OrderedDict()
-molagora['3'] = {}
-molagora['4'] = {}
-molagora['5'] = {}
-#       star  lvls
-molagora['3']['1'] = [
-  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
-]
-molagora['3']['2'] = [
-  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0     if command == 'fromFile':
-            with open(fromFileName, 'r') as fromfile: 
-                fromJson = json.load(fromfile, object_pairs_hook=OrderedDict)
-                tmpPrevVar = replacePathVariables(fileName,inJson,ast.literal_eval(prevVar))
-                tmpNewVar = replacePathVariables(fromFileName,fromJson,ast.literal_eval(newVar))
-                tmpPrevVar = findVarValue(fromJson, tmpPrevVar)
-                if tmpPrevVar is None:
-                    print(fileName+' failed to find values in '+fromFileName)
-                    continue
-                jsonPtr,tmpNewVar = findVar(inJson, tmpNewVar)
-                jsonPtr[tmpNewVar] = tmpPrevVar
-                if writeOutput:
-                    writeJson(fileName, inJson)
-                if printOutput:
-                    printJson(inJson)
-            continue
-
-        dictList = findDictWithVar(inJson, searchVar, [])
-        if len(dictList) <= 0:
-            print(searchVar+' was not found in '+fileName+'.')
-        for dictVar in dictList:
-            print('looking at path '+str(dictVar['path']))
-            if findVal and dictVar['jsonData'][searchVar] != ast.literal_eval(findVal):
-                print('skipping path '+str(dictVar['path']))
-                continue
-            # If path variable is set, only process when path matches
-            if path is not None and path != dictVar['path'] and path != ['*']:
-                if len(path) > len(dictVar['path']):
-                    continue
-                match = True
-                for inHop,searchHop in zip(path,dictVar['path']):
-                    if matchPath(inHop, searchHop) == False:
-                        match = False
-                if len(path) != len(dictVar['path']):
-                    if len(path) == 0 or inHop != '*':
-                        match = False
-                if match == False:
-                    continue
-            print('good path')
-            if printPath:
-                print('Path: '+str(dictVar['path']))
-            if command == 'insert':
-                insertDictVar(dictVar['jsonData'], prevVar, newVar)
-                dictVar['jsonData'][newVar] = ast.literal_eval(value)
-            elif command == 'replace':
-                renameDictVar(dictVar['jsonData'], prevVar, newVar)
-            elif command == 'delete':
-                deleteDictVar(dictVar['jsonData'], newVar)
-            elif command == 'set':
-                dictVar['jsonData'][newVar] = ast.literal_eval(value)
-            elif command == 'copy':
-                dictVar['jsonData'][newVar] = dictVar['jsonData'][prevVar]
-            elif command == 'move':
-                moveDictVar(dictVar['jsonData'], newVar, value)
-            elif command == 'addToDict':
-                dictVar['jsonData'][prevVar][newVar] = ast.literal_eval(value)
-            elif command == 'addToList':
-                if isinstance(ast.literal_eval(value), collections.Mapping):
-                    dictVar['jsonData'][prevVar].append(decoder.decode(value))
-                else:
-                    dictVar['jsonData'][prevVar].append(ast.literal_eval(value))
-            elif command == 'print':
-                print(dictVar['jsonData'][newVar])
-            else:
-                continue
-        if writeOutput:
-            writeJson(fileName, inJson)
-        if printOutput:
-            printJson(inJson)
-'''
 </code></pre>
