@@ -1,5 +1,7 @@
 Test code, working on way to modify all molagora for next patch.
 
+To run, just copy code to a python script and run it within the heroes directory. If molagora change, copy template to end or update last template used.
+
 <pre><code>
 #!/usr/bin/python3
 
@@ -11,9 +13,14 @@ import os.path
 import ast
 import itertools
 
-
+# Config
 fileName='all'
-
+findChanges = False
+printMolagora = False
+updateMolagora = True
+definedOrder = True
+# I think keepOrder is currently broken, not needed.
+keepOrder = False
 
 
 molagora = OrderedDict()
@@ -695,14 +702,6 @@ def matchPath(pathA, pathB):
 # Create decoder, so we can decode strings to OrderedDict.
 decoder = json.JSONDecoder(object_pairs_hook=collections.OrderedDict)
 
-
-
-findChanges = False
-printMolagora = False
-updateMolagora = True
-definedOrder = True
-# I think keepOrder is currently broken, not needed.
-keepOrder = False
 
 # Main
 for fileName in fileList:
