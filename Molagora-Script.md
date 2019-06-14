@@ -21,6 +21,29 @@ molagora['3'] = {}
 molagora['4'] = {}
 molagora['5'] = {}
 '''
+# Example heroes
+#molagora['3']['1'] = None..
+#molagora['3']['2'] = Bask(S3), Carrot(S2)
+#molagora['3']['3'] = Alexa(S1)
+#molagora['3']['4'] = Aither(S1/S2)
+#molagora['3']['5'] = Montmorancy
+#molagora['3']['6'] = Alexa(S2/S3)
+#molagora['3']['7'] = Aither(S3)
+#molagora['4']['1'] = Khawazu(S2)
+#molagora['4']['2'] = Armin(S3)
+#molagora['4']['3'] = ML-Lots(S2)
+#molagora['4']['4'] = Crozet(S1/S2)
+#molagora['4']['5'] = Cidd
+#molagora['4']['6'] = Armin(S2)
+#molagora['4']['7'] = Khawazu(S1/S3)
+#molagora['5']['1'] = Cermia(S2), Tamarinne(S3)
+#molagora['5']['2'] = Diene(S3)
+#molagora['5']['3'] = Destina(S2)
+#molagora['5']['4'] = Aramintha(S1/S2), ML-Kise(S1/S2)
+#molagora['5']['5'] = Cecilia, Luna
+#molagora['5']['6'] = Destina(S1)
+#molagora['5']['7'] = Cermia(S1/S3), Tamarinne(S1/S2)
+
 #       star  lvls
 molagora['3']['1'] = [
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold':0}
