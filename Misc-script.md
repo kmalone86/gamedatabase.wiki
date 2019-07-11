@@ -1,3 +1,4 @@
+<pre><code>
 #!/usr/bin/python3
 
 import sys
@@ -89,3 +90,4 @@ while found == 0:
 #key = []
 #key = nextKey(
 #print( str(nextKey(['ff', 'ff'], 2)) )
+</code></pre>
