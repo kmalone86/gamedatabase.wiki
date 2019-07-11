@@ -532,7 +532,7 @@ molagora['5']['1'] = [###
 ]
 molagora['5']['2'] = [###
   {'rare': 5, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 33000},
-  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 2, 'gold': 100000}
+  {'rare': 0, 'epic': 2, 'mola': 6, 'mGo': 0, 'gold': 84000}
 ]
 molagora['5']['3'] = [###
   {'rare': 3, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 19000},
