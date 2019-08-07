@@ -25,6 +25,7 @@ def displayHelp():
   print('delete    "fileName" "deleteVariable"')
   print('set       "fileName" "variable" "value"')
   print('copy      "fileName" "fromVariable" "toVariable"')
+  print('custom    "fileName" ???')
   print('move      "fileName" "variable" "indexNumber"')
   print('addToDict "fileName" "variable" "newVariable" "value"')
   print('addToList "fileName" "variable" "value"')
@@ -169,6 +170,11 @@ elif command == 'fromFile':
     fileName = sys.argv[cmdIndex+3]
     newVar = sys.argv[cmdIndex+4]
     cmdIndex += 4
+elif command == 'custom':
+    print('Calling custom function:')
+    fileName = sys.argv[cmdIndex+1]
+    searchVar = sys.argv[cmdIndex+2]
+    cmdIndex += 2
 elif command == 'test':
     print('Test Run:')
 else:
@@ -439,6 +445,8 @@ def matchPath(pathA, pathB):
         return True
     return False
 
+def custom(dictVar):
+  return
 # Create decoder, so we can decode strings to OrderedDict.
 decoder = json.JSONDecoder(object_pairs_hook=collections.OrderedDict)
 
@@ -511,6 +519,8 @@ for fileName in fileList:
                     dictVar['jsonData'][prevVar].append(ast.literal_eval(value))
             elif command == 'print':
                 print(dictVar['jsonData'][newVar])
+            elif command == 'custom':
+                custom(dictVar)
             else:
                 continue
         if writeOutput:
