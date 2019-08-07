@@ -1,6 +1,8 @@
-
 #### Read damage modifiers from old format and put in new format
 <pre><code>
+./jsonAct2.py custom all damageModifiers "path=['list:skills', '*']"
+
+
 def custom(dictVar):
   skillJson = dictVar['jsonData']
   stats = {}
