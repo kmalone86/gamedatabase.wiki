@@ -1,6 +1,6 @@
 
 #### Read damage modifiers from old format and put in new format
-
+<pre><code>
 def custom(dictVar):
   skillJson = dictVar['jsonData']
   stats = {}
@@ -115,3 +115,5 @@ def custom(dictVar):
   skillJson['simpleDmgMod']['simplified'] = simp
   skillJson['simpleDmgMod']['soulburn'] = sb
   skillJson['simpleDmgMod']['simplifiedSoulburn'] = simpSb
+
+</code></pre>
