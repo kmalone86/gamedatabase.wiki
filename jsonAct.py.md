@@ -30,6 +30,7 @@ def displayHelp():
   print('addToDict "fileName" "variable" "newVariable" "value"')
   print('addToList "fileName" "variable" "value"')
   print('print     "fileName" "variable"')
+  print('updateMod "fileName1"')
   print('fromFile  "fileName1" "fullPath" "fileName2" "fullPath"')
   print('genPath   (list of variable types and values)......')
   print('          dict "dictName"              -Named dict for path')
@@ -170,6 +171,13 @@ elif command == 'fromFile':
     fileName = sys.argv[cmdIndex+3]
     newVar = sys.argv[cmdIndex+4]
     cmdIndex += 4
+elif command == 'updateMod':
+    if len(sys.argv) < cmdIndex+1+1:
+        displayHelp()
+    fileName = sys.argv[cmdIndex+1]
+    searchVar = 'damageModifiers'
+    path = "['list:skills', '*']"
+    cmdIndex += 1
 elif command == 'custom':
     print('Calling custom function:')
     fileName = sys.argv[cmdIndex+1]
@@ -445,6 +453,180 @@ def matchPath(pathA, pathB):
         return True
     return False
 
+def modMulti(stat, multiplier, roundVal):
+  if isinstance(stat, list):
+    tmp = []
+    for val in stat:
+      tmp.append(round(val * multiplier, roundVal))
+    return tmp
+  return round(stat * multiplier, roundVal)
+
+def modAddAdditive(stats, data, name, varName):
+  if data['descr'] != "":
+    data['descr'] = data['descr']+' + '
+  data['descr'] = data['descr']+'('+name+' * '+varName+')'
+  if data['value'] != "":
+    data['value'] = data['value']+' + '
+  data['value'] = data['value']+'('+str(stats[name][0])+' * '+varName+')'
+  if data['simp'] != "":
+    data['simp'] = data['simp']+' + '
+  if isinstance(stats[name][0], list) and isinstance(stats['pow'][0], list):
+    data['simp'] = data['simp']+'(' \
+                   +str(modMulti(stats[name][0],1.871,4))+' * ' \
+                   +str(modMulti(stats['pow'][0],1.871,4))+' * '+varName+')'
+  else:
+    data['simp'] = data['simp']+'(' \
+                   +str(modMulti(stats[name][0],(stats['pow'][0] * 1.871),4)) \
+                   +' * '+varName+')'
+  if data['sb'] != "":
+   data['sb']    = data['sb']+' + '
+  data['sb']    = data['sb']+'('+str(stats[name][1])+' * '+varName+')'
+  if data['simpSb'] != "":
+    data['simpSb'] = data['simpSb']+' + '
+  if isinstance(stats[name][1], list) and isinstance(stats['pow'][1], list):
+    data['simpSb'] = \
+                     data['simpSb']+'(' \
+                     +str(modMulti(stats[name][1],1.871,4))+' * ' \
+                     +str(modMulti(stats['pow'][1],1.871,4))+' * '+varName+')'
+  else:
+    data['simpSb'] = \
+                   data['simpSb']+'(' \
+                   +str(modMulti(stats[name][1], (stats['pow'][1] * 1.871),4)) \
+                   +' * '+varName+')'
+  return data
+
+def modAddMulti(stats, multi, name, varName):
+  if multi['descr'] != "":
+    multi['descr'] = multi['descr']+' * '
+  if multi['value'] != "":
+    multi['value'] = multi['value']+' * '
+  if multi['simp'] != "":
+    multi['simp'] = multi['simp']+' * '
+  if multi['sb'] != "":
+    multi['sb']    = multi['sb']+' * '
+  if multi['simpSb'] != "":
+    multi['simpSb'] = multi['simpSb']+' * '
+  if varName == "":
+    multi['descr'] = multi['descr']+'('+name+')'
+    multi['value'] = multi['value']+'('+str(stats[name][0])+')'
+    multi['simp'] = multi['simp']+'('+str(modMulti(stats[name][0],1,6))+')'
+    multi['sb']    = multi['sb']+'('+str(stats[name][0])+')'
+    multi['simpSb'] = multi['simpSb']+'('+str(modMulti(stats[name][1],1,6))+')'
+    return multi
+    
+  multi['descr'] = multi['descr']+'('+name+' * '+varName+')'
+  multi['value'] = multi['value']+'('+str(stats[name][0])+' * '+varName+')'
+  multi['simp'] = multi['simp']+'('+str(modMulti(stats[name][0],1,6))+' * ' \
+                  +varName+')'
+  multi['sb']    = multi['sb']+'('+str(stats[name][0])+' * '+varName+')'
+  multi['simpSb'] = multi['simpSb']+'('+str(modMulti(stats[name][1],1,6)) \
+                    +' * '+varName+')'
+  return multi
+
+def updateMod(dictVar):
+  skillJson = dictVar['jsonData']
+  stats = {}
+  for mod in skillJson["damageModifiers"]:
+    if mod['value'] != 0 or mod['soulburn'] != 0:
+      stats[mod['name']] = mod['value'],mod['soulburn']
+  print('stats = '+str(stats))
+  print('--------------------------------------------------------------')
+  
+  if 'pow' not in stats:
+      stats['pow'] = 0,0
+  data = {}
+  data['descr']  = ""
+  data['value']  = ""
+  data['simp']   = ""
+  data['sb']     = ""
+  data['simpSb'] = ""
+  if stats['pow'][0] != 0:
+    if 'atk_rate' in stats:
+      data = modAddAdditive(stats, data, 'atk_rate', 'hero_atk')
+    if 'def_rate' in stats:
+      data = modAddAdditive(stats, data, 'def_rate', 'hero_def')
+    if 'hp_rate' in stats:
+      data = modAddAdditive(stats, data, 'hp_rate', 'hero_hp')
+    if 'target_hp_rate' in stats:
+      data = modAddAdditive(stats, data, 'target_hp_rate', 'target_hp')
+
+    # If any additive were added, add ( ) around it.
+    if data['descr'] != "":
+      data['descr'] = '('+data['descr']+')'
+    if data['value'] != "":
+      data['value'] = '('+data['value']+')'
+    if data['simp'] != "":
+      data['simp'] = '('+data['simp']+')'
+    if data['sb'] != "":
+      data['sb'] = '('+data['sb']+')'
+    if data['simpSb'] != "":
+      data['simpSb'] = '('+data['simpSb']+')'
+
+    if 'spd_rate' in stats or 'self_hp_current_rate' in stats or \
+       'self_hp_missing_rate' in stats or 'skill_dmg_rate' in stats \
+       or 'skill_dmg_list' in stats or 'target_hp_missing_rate' in stats \
+       or 'target_spd_rate' in stats:
+      if data['descr'] != "":
+        data['descr'] = data['descr']+' * (1 + '
+      if data['value'] != "":
+        data['value'] = data['value']+' * (1 + '
+      if data['simp'] != "":
+        data['simp'] = data['simp']+' * (1 + '
+      if data['sb'] != "":
+        data['sb']    = data['sb']+' * (1 + '
+      if data['simpSb'] != "":
+        data['simpSb'] = data['simpSb']+' * (1 + '
+      multi = {}
+      multi['descr']  = ""
+      multi['value']  = ""
+      multi['simp']   = ""
+      multi['sb']     = ""
+      multi['simpSb'] = ""
+      if 'spd_rate' in stats:
+        multi = modAddMulti(stats, multi, 'spd_rate', 'hero_spd')
+      if 'target_spd_rate' in stats:
+        multi = modAddMulti(stats, multi, 'target_spd_rate', 'target_spd')
+      if 'self_hp_current_rate' in stats:
+        multi = modAddMulti(stats, multi, 'self_hp_current_rate', \
+                    'hero_hp_remaining_percent')
+      if 'self_hp_missing_rate' in stats:
+        multi = modAddMulti(stats, multi, 'self_hp_missing_rate', \
+                    'hero_hp_lost_percent')
+      if 'skill_dmg_rate' in stats:
+        multi = modAddMulti(stats, multi, 'skill_dmg_rate', \
+                            'hero_special_count')
+      if 'skill_dmg_list' in stats:
+        multi = modAddMulti(stats, multi, 'skill_dmg_list', '')
+      if 'target_hp_missing_rate' in stats:
+        multi = modAddMulti(stats, multi, 'target_hp_missing_rate', \
+                            'target_hp_lost_percent')
+      # End multiplative
+      data['descr'] = data['descr']+'('+multi['descr']+'))'
+      data['value'] = data['value']+'('+multi['value']+'))'
+      data['simp'] = data['simp']+'('+multi['simp']+'))'
+      data['sb']    = data['sb']+'('+multi['sb']+'))'
+      data['simpSb'] = data['simpSb']+'('+multi['simpSb']+'))'
+    
+    data['descr'] = data['descr']+' * pow! * constant'
+    if data['value'] != "":
+      data['value'] = data['value']+' * '+str(stats['pow'][0])+' * 1.871'
+    if data['sb'] != "":
+      data['sb']    = data['sb']+' * '+str(stats['pow'][1])+' * 1.871'
+  print('descr = '+data['descr'])
+  print('value = '+data['value'])
+  print('simp  = '+data['simp'])
+  print('sb    = '+data['sb'])
+  print('simpSb= '+data['simpSb'])
+  print('')
+  
+  skillJson['simpleDmgMod'] = OrderedDict()
+  skillJson['simpleDmgMod']['description'] = data['descr']
+  skillJson['simpleDmgMod']['value'] = data['value']
+  skillJson['simpleDmgMod']['simplified'] = data['simp']
+  skillJson['simpleDmgMod']['soulburn'] = data['sb']
+  skillJson['simpleDmgMod']['simplifiedSoulburn'] = data['simpSb']
+
+
 def custom(dictVar):
   return
 # Create decoder, so we can decode strings to OrderedDict.
@@ -519,6 +701,8 @@ for fileName in fileList:
                     dictVar['jsonData'][prevVar].append(ast.literal_eval(value))
             elif command == 'print':
                 print(dictVar['jsonData'][newVar])
+            elif command == 'updateMod':
+                updateMod(dictVar)
             elif command == 'custom':
                 custom(dictVar)
             else:
