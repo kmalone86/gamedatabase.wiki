@@ -1,3 +1,4 @@
+<pre><code>
 #       star  lvls
 molagora['3']['1'] = [
   {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'gold': 0}
@@ -387,3 +388,4 @@ molagora['5']['7'] = [###
   {'rare': 7, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 55000},
   {'rare': 0, 'epic': 3, 'mola': 0, 'mGo': 1, 'gold': 110000}
 ]
+</code></pre>
