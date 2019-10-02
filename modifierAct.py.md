@@ -31,7 +31,8 @@ def specialSimp(info, item, rnd, constVal, constSb):
     cidd = cidd.split('[')
     cidd1 = cidd[2].split(',')[0]
     cidd2 = cidd[3].split(', ')[1].split(']')[0]
-    ret = '(S2Active['+cidd1+', '+cidd2+'] * hero_atk)'
+    #ret = '(S2Active['+cidd1+', '+cidd2+'] * hero_atk)'
+    ret = '(['+cidd1+', '+cidd2+'] * hero_atk)'
     return ret
   return None
 def specialSb(info, item, rnd, constVal, constSb):
@@ -44,7 +45,8 @@ def specialSimpSb(info, item, rnd, constVal, constSb):
     cidd = cidd.split('[')
     cidd1 = cidd[2].split(',')[0]
     cidd2 = cidd[3].split(', ')[1].split(']')[0]
-    ret = '(S2Active['+cidd1+', '+cidd2+'] * hero_atk)'
+    #ret = '(S2Active['+cidd1+', '+cidd2+'] * hero_atk)'
+    ret = '(['+cidd1+', '+cidd2+'] * hero_atk)'
     return ret
   return None
 
@@ -73,7 +75,8 @@ def calcMod(val1, val2, rnd):
     if name2 is None:
       newVal = round(val1 * val2, rnd)
     else:
-      newVal = name2+'['
+      newVal = '['
+      #newVal = name2+'['
       count2 = 0
       for item in values2:
         if count2 is not 0:
@@ -83,7 +86,8 @@ def calcMod(val1, val2, rnd):
       newVal += ']'
   else:
     if name2 is None:
-      newVal = name1+'['
+      newVal = '['
+      #newVal = name1+'['
       count1 = 0
       for item in values1:
         if count1 is not 0:
@@ -97,7 +101,8 @@ def calcMod(val1, val2, rnd):
       for item1 in values1:
         if count1 is not 0:
           newVal += ', '
-        newVal += name2+'['
+        newVal += '['
+        #newVal += name2+'['
         count2 = 0
         for item2 in values2:
           if count2 is not 0:
@@ -213,12 +218,14 @@ def updateDmgMod(fileName, dictVar):
       continue
     group[2] = ' * '+str(group[2])
     if str(mod['value']).startswith('['):
-      mod['value'] = str(group[1])+str(mod['value'])
+      mod['value'] = str(mod['value'])
+      #mod['value'] = str(group[1])+str(mod['value'])
       if group[3] == True:
         group[2] = ''
         modDescr = group[1]
     if str(mod['soulburn']).startswith('['):
-      mod['soulburn'] = str(group[1])+str(mod['soulburn'])
+      mod['soulburn'] = str(mod['soulburn'])
+      #mod['soulburn'] = str(group[1])+str(mod['soulburn'])
     group[0].append({'value':mod['value'], 'soulburn':mod['soulburn'],
                      'multiplier':group[2], 'description':modDescr})
   constGroup.append({'value':1.871, 'soulburn':1.871,
@@ -235,8 +242,7 @@ def updateDmgMod(fileName, dictVar):
     for item in constGroup:
       simpValCalc = calcMod(simpValCalc, item['value'], 6)
       simpSbCalc = calcMod(simpSbCalc, item['soulburn'], 6)
-  if simpValCalc != simpSbCalc:
-      print(str(simpValCalc)+' '+str(simpSbCalc))
+
   if len(addGroup):
     s = '('
     descr +=s; value +=s; simp +=s; sb +=s; simpSb +=s
@@ -266,11 +272,11 @@ def updateDmgMod(fileName, dictVar):
       #if str(val).startswith('[') is True:
       descr+=item['description']
       value+=str(item['value'])
-      if str(item['value']).startswith('[') is True:
-        simp+=str(item['description'])+str(item['value'])
+      #if str(item['value']).startswith('[') is True:
+      #  simp+=str(item['description'])+str(item['value'])
       sb+=str(item['soulburn'])
-      if str(item['value']).startswith('[') is True:
-        simpSb+=str(item['value'])
+      #if str(item['value']).startswith('[') is True:
+      #  simpSb+=str(item['value'])
       count+=1
     
   #print('descr : '+descr)
