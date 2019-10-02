@@ -570,7 +570,133 @@ molagora['5']['7'] = [###
   {'rare': 0, 'epic': 3, 'mola': 0, 'mGo': 1, 'gold': 110000}
 ]
 
-
+#       star  lvls  (AFTER 10/2/2019 patch)
+molagora['3']['1'] = [
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 0, 'gold': 0}
+]
+molagora['3']['2'] = [
+  {'rare': 2, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 14000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 23000}
+]
+molagora['3']['3'] = [
+  {'rare': 2, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 14000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 23000},
+  {'rare': 5, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 33000}
+]
+molagora['3']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 2, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 14000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 23000},
+  {'rare': 4, 'epic': 0, 'mola': 3, 'mGo': 0, 'stig': 0, 'gold': 32000}
+]
+molagora['3']['5'] = [ # Done 10/2/2019
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 120, 'gold': 2000},
+  {'rare': 0, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 270, 'gold': 4000},
+  {'rare': 3, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 470, 'gold': 22000},
+  {'rare': 4, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 740, 'gold': 30000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 0, 'stig': 1100, 'gold': 40000}
+]
+molagora['3']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 13000},
+  {'rare': 2, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 18000},
+  {'rare': 4, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 28000},
+  {'rare': 6, 'epic': 0, 'mola': 3, 'mGo': 0, 'stig': 0, 'gold': 42000}
+]
+molagora['3']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'stig': 0, 'gold': 4000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 23000},
+  {'rare': 4, 'epic': 0, 'mola': 2, 'mGo': 0, 'stig': 0, 'gold': 28000},
+  {'rare': 5, 'epic': 0, 'mola': 3, 'mGo': 0, 'stig': 0, 'gold': 37000},
+  {'rare': 6, 'epic': 0, 'mola': 3, 'mGo': 0, 'stig': 0, 'gold': 42000}
+]
+molagora['4']['1'] = [
+  {'rare': 8, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 52000}
+]
+molagora['4']['2'] = [
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 23000},
+  {'rare': 0, 'epic': 1, 'mola': 3, 'mGo': 0, 'gold': 42000}
+]
+molagora['4']['3'] = [
+  {'rare': 1, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 9000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 23000},
+  {'rare': 0, 'epic': 1, 'mola': 0, 'mGo': 1, 'gold': 50000}
+]
+molagora['4']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 13000},
+  {'rare': 1, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 13000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['4']['5'] = [ # Done 10/2/2019
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 9000},
+  {'rare': 3, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 23000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['4']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 13000},
+  {'rare': 2, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 18000},
+  {'rare': 4, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 32000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['4']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 1, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 13000},
+  {'rare': 2, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 22000},
+  {'rare': 5, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 37000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['5']['1'] = [
+  {'rare': 8, 'epic': 0, 'mola': 6, 'mGo': 0, 'gold': 64000}
+]
+molagora['5']['2'] = [
+  {'rare': 5, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 33000},
+  {'rare': 0, 'epic': 2, 'mola': 6, 'mGo': 0, 'gold': 84000}
+]
+molagora['5']['3'] = [
+  {'rare': 3, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 19000},
+  {'rare': 5, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 37000},
+  {'rare': 0, 'epic': 3, 'mola': 6, 'mGo': 0, 'gold': 114000}
+]
+molagora['5']['4'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['5']['5'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 5, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 33000},
+  {'rare': 7, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 47000},
+  {'rare': 0, 'epic': 2, 'mola': 6, 'mGo': 0, 'gold': 84000}
+]
+molagora['5']['6'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 2, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 18000},
+  {'rare': 4, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 32000},
+  {'rare': 5, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 45000},
+  {'rare': 0, 'epic': 2, 'mola': 0, 'mGo': 1, 'gold': 80000}
+]
+molagora['5']['7'] = [
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 1, 'mGo': 0, 'gold': 4000},
+  {'rare': 0, 'epic': 0, 'mola': 2, 'mGo': 0, 'gold': 8000},
+  {'rare': 3, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 27000},
+  {'rare': 4, 'epic': 0, 'mola': 3, 'mGo': 0, 'gold': 32000},
+  {'rare': 7, 'epic': 0, 'mola': 0, 'mGo': 1, 'gold': 55000},
+  {'rare': 0, 'epic': 3, 'mola': 0, 'mGo': 1, 'gold': 110000}
+]
 catalyst = OrderedDict()
 catalyst['aries'] = {'rare':'path-power-loop', 'epic':'nightmare-mask'}
 catalyst['taurus'] = {'rare':'shiny-enchantment', 'epic':'horn-of-desire'}
@@ -891,6 +1017,11 @@ for fileName in fileList:
                   tmpList.append(('item', 'molagorago'))
                   tmpList.append(('qty', molaValues[numItems][lvl]['mGo']))
                   expectedList.append(OrderedDict(tmpList))
+              if 'stig' in molaValues[numItems][lvl]:
+                  if molaValues[numItems][lvl]['stig'] != 0:
+                      tmpList.append(('item', 'stigma'))
+                      tmpList.append(('qty', molaValues[numItems][lvl]['stig']))
+                      expectedList.append(OrderedDict(tmpList))
               if molaValues[numItems][lvl]['rare'] != 0:
                   tmpList.append(('item', catalyst[zodiac]['rare']))
                   tmpList.append(('qty', molaValues[numItems][lvl]['rare']))
@@ -907,6 +1038,8 @@ for fileName in fileList:
                     itemName = 'molagora'
                   elif itemName == 'mGo':
                     itemName = 'molagorago'
+                  elif itemName == 'stig':
+                    itemName = 'stigma'
                   elif itemName == 'rare':
                     itemName = catalyst[zodiac]['rare']
                   elif itemName == 'epic':
@@ -928,6 +1061,8 @@ for fileName in fileList:
                   itemName = 'mola'
                 elif itemName == 'molagorago':
                   itemName = 'mGo'
+                elif itemName == 'stigma':
+                  itemName = 'stig'
                 elif itemName == 'gold':
                   itemName = 'gold'
                 elif itemName == catalyst[zodiac]['rare']:
