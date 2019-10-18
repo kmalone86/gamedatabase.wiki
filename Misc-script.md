@@ -1,4 +1,6 @@
 <pre><code>
+</code></pre>
+<pre><code>
 #!/usr/bin/python3
 
 import sys
@@ -90,4 +92,100 @@ while found == 0:
 #key = []
 #key = nextKey(
 #print( str(nextKey(['ff', 'ff'], 2)) )
+</code></pre>
+
+<pre><code>
+#!/usr/bin/python3
+
+import sys
+import json
+import collections
+from collections import OrderedDict
+import os.path
+import ast
+import itertools
+
+fileName = sys.argv[1]
+
+
+def writeJson(outputFile, jsonData):
+    with open(outputFile, 'w') as outfile: 
+        json.dump(jsonData, outfile, indent=4, separators=(',', ': '), ensure_ascii=False)
+        outfile.write("\n")
+        
+def main(fileName):
+    with open(fileName, 'r') as infile:
+        inJson = json.load(infile, object_pairs_hook=OrderedDict)
+        baseDe = inJson['skillDescription']['base']
+        maxDe = inJson['skillDescription']['max']
+        bsplit = baseDe.split(' ')
+        msplit = maxDe.split(' ')
+        if len(bsplit) != len(msplit):
+            print(filename+' num words don\'t match. Manual fix needed.')
+            return
+        newStr = ''
+        i = 0
+        varId = 1
+        values = {}
+        for word in bsplit:
+            if word != msplit[i]:
+                one = word.rstrip('.')
+                two = msplit[i].rstrip('.')
+                addPeriod = False
+                if one != word:
+                    addPeriod = True
+                refer = 'ps_refer'
+                if varId != 1:
+                    refer+=str(varId)
+                newStr+=' {per_s('+refer+')}'
+                if one.endswith('%'):
+                    newStr+='%'
+                    one = one.rstrip('%')
+                    two = two.rstrip('%')
+                if addPeriod:
+                    newStr+='.'
+                try:
+                    values[refer] = { 'base': float(one), 'max': float(two) }
+                except:
+                    values[refer] = { 'base': one, 'max': two }
+                varId+=1
+                #newStr+=' '+one+' ('+two+')'
+                #if one != word:
+                #    newStr+='.'
+            else:
+                newStr+=' '+word
+            i+=1
+        newStr = newStr.lstrip(' ')
+        #print(newStr)
+        inJson['skillDescription'] = [newStr]
+        newJson = OrderedDict()
+        for item in inJson:
+            if item == 'stats':
+                newJson['skillVal'] = values
+            newJson[item] = inJson[item]
+        #print(inJson)
+        writeJson(fileName, newJson)
+
+def getAllJsonFiles(dir):
+    allFiles = os.listdir(dir)
+    jsonFiles = []
+    for fileName in allFiles:
+        if fileName.endswith('.json'):
+            if 'TEMPLATE'.lower() in fileName.lower():
+                continue
+            jsonFiles = jsonFiles + [fileName]
+    return jsonFiles
+
+if fileName == 'all':
+    fileList = getAllJsonFiles('.')
+else:
+    if os.path.isfile(fileName) == False:
+        print(fileName+' is not a file.')
+        quit()
+    fileList = [fileName]
+
+# Walk through all files and act
+for fileName in fileList:
+    main(fileName)
+
 </code></pre>
